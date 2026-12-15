@@ -1,25 +1,9 @@
-
-/* =========================================
-   NOVAL PORTFOLIO
-   MAIN JAVASCRIPT
-========================================= */
-
-
-/* =========================================
-   BACKGROUND FILM ROLL
-========================================= */
-
 document.querySelectorAll(".film-track").forEach((track) => {
   if (track.dataset.duplicated === "true") return;
 
   track.innerHTML += track.innerHTML;
   track.dataset.duplicated = "true";
 });
-
-
-/* =========================================
-   THEME SWITCH
-========================================= */
 
 const themeToggle = document.getElementById("themeToggle");
 const themeIcon = document.querySelector(".theme-icon");
@@ -73,11 +57,6 @@ themeToggle?.addEventListener("click", () => {
   applyTheme(isLight ? "dark" : "light");
 });
 
-
-/* =========================================
-   MOBILE NAVIGATION
-========================================= */
-
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
@@ -104,11 +83,6 @@ navLinks?.querySelectorAll("a").forEach((link) => {
     }
   });
 });
-
-
-/* =========================================
-   ACTIVE NAVIGATION
-========================================= */
 
 const sections = document.querySelectorAll("main section[id]");
 const navigationLinks = document.querySelectorAll(".nav-links a");
@@ -149,11 +123,6 @@ window.addEventListener("scroll", updateActiveNavigation);
 window.addEventListener("resize", updateActiveNavigation);
 window.addEventListener("load", updateActiveNavigation);
 
-
-/* =========================================
-   REVEAL ANIMATION
-========================================= */
-
 const revealElements = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window) {
@@ -181,10 +150,6 @@ if ("IntersectionObserver" in window) {
   });
 }
 
-
-/* =========================================
-   MODAL SYSTEM
-========================================= */
 
 const modalTriggers = document.querySelectorAll("[data-modal]");
 const modals = document.querySelectorAll(".modal");
@@ -255,10 +220,6 @@ modals.forEach((modal) => {
 });
 
 
-/* =========================================
-   EXPERIENCE SUBMENU
-========================================= */
-
 document.querySelectorAll(".experience-submenu").forEach((submenu) => {
   submenu.addEventListener("toggle", () => {
     if (!submenu.open) return;
@@ -272,11 +233,6 @@ document.querySelectorAll(".experience-submenu").forEach((submenu) => {
     });
   });
 });
-
-
-/* =========================================
-   EDUCATION GALLERY DATABASE
-========================================= */
 
 const EDUCATION_DB_NAME = "NovalEducationGallery";
 const EDUCATION_DB_VERSION = 1;
@@ -325,11 +281,6 @@ function openEducationDatabase() {
   });
 }
 
-
-/* =========================================
-   SAVE EDUCATION PHOTO
-========================================= */
-
 function saveEducationPhoto(key, file) {
   return new Promise((resolve, reject) => {
     if (!educationDB) {
@@ -353,11 +304,6 @@ function saveEducationPhoto(key, file) {
     transaction.onabort = () => reject(transaction.error);
   });
 }
-
-
-/* =========================================
-   GET EDUCATION PHOTO
-========================================= */
 
 function getEducationPhoto(key) {
   return new Promise((resolve, reject) => {
@@ -385,11 +331,6 @@ function getEducationPhoto(key) {
   });
 }
 
-
-/* =========================================
-   SET EDUCATION IMAGE SOURCE
-========================================= */
-
 function setEducationImageSource(image, blob) {
   const key = image.dataset.educationKey;
 
@@ -407,11 +348,6 @@ function setEducationImageSource(image, blob) {
   image.src = objectURL;
   image.style.display = "block";
 }
-
-
-/* =========================================
-   EDUCATION GALLERY INITIALIZATION
-========================================= */
 
 async function initializeEducationGallery() {
   const educationGalleries = document.querySelectorAll(
@@ -441,8 +377,6 @@ async function initializeEducationGallery() {
 
       input.accept = "image/*";
 
-      /* Hindari klik upload membuka lightbox */
-
       input.addEventListener("click", (event) => {
         event.stopPropagation();
       });
@@ -469,8 +403,6 @@ async function initializeEducationGallery() {
 
           setEducationImageSource(image, file);
 
-          /* Perbarui daftar lightbox jika galeri sedang aktif */
-
           if (activeGallery === gallery) {
             updatePhotoList(gallery);
           }
@@ -482,8 +414,6 @@ async function initializeEducationGallery() {
 
         input.value = "";
       });
-
-      /* Muat foto yang pernah di-upload */
 
       try {
         const savedPhoto = await getEducationPhoto(key);
@@ -500,11 +430,6 @@ async function initializeEducationGallery() {
 }
 
 
-/* =========================================
-   PHOTO LIGHTBOX
-   PHOTOGRAPHY + EDUCATION
-========================================= */
-
 const photoLightbox = document.getElementById("photoLightbox");
 const lightboxImage = document.getElementById("lightboxImage");
 const lightboxCounter = document.getElementById("lightboxCounter");
@@ -517,11 +442,6 @@ let availablePhotos = [];
 let currentPhotoIndex = 0;
 let lastPhotoTrigger = null;
 let activeGallery = null;
-
-
-/* =========================================
-   GET AVAILABLE PHOTOS
-========================================= */
 
 function getAvailablePhotos(gallery) {
   if (!gallery) return [];
@@ -536,18 +456,9 @@ function getAvailablePhotos(gallery) {
 }
 
 
-/* =========================================
-   UPDATE PHOTO LIST
-========================================= */
-
 function updatePhotoList(gallery = activeGallery) {
   availablePhotos = getAvailablePhotos(gallery);
 }
-
-
-/* =========================================
-   DISPLAY PHOTO
-========================================= */
 
 function displayPhoto(index) {
   if (!availablePhotos.length || !lightboxImage) return;
@@ -568,11 +479,6 @@ function displayPhoto(index) {
       `${currentNumber} / ${totalNumber}`;
   }
 }
-
-
-/* =========================================
-   OPEN LIGHTBOX
-========================================= */
 
 function openPhotoLightbox(index, trigger = null, gallery = null) {
   if (!photoLightbox) return;
@@ -595,11 +501,6 @@ function openPhotoLightbox(index, trigger = null, gallery = null) {
   closePhotoLightbox?.focus();
 }
 
-
-/* =========================================
-   CLOSE LIGHTBOX
-========================================= */
-
 function closeLightbox() {
   if (!photoLightbox) return;
 
@@ -619,11 +520,6 @@ function closeLightbox() {
   availablePhotos = [];
 }
 
-
-/* =========================================
-   PREVIOUS & NEXT PHOTO
-========================================= */
-
 function showPreviousPhoto() {
   if (!availablePhotos.length) return;
 
@@ -635,11 +531,6 @@ function showNextPhoto() {
 
   displayPhoto(currentPhotoIndex + 1);
 }
-
-
-/* =========================================
-   INITIALIZE ALL PHOTO GALLERIES
-========================================= */
 
 function initializePhotoGallery() {
   const galleries = document.querySelectorAll(".photo-gallery");
@@ -656,7 +547,6 @@ function initializePhotoGallery() {
       image.setAttribute("role", "button");
 
       image.addEventListener("click", (event) => {
-        /* Jangan buka lightbox ketika pengguna memilih upload */
 
         if (event.target.closest(".education-upload-label")) return;
 
@@ -692,11 +582,6 @@ function initializePhotoGallery() {
   });
 }
 
-
-/* =========================================
-   LIGHTBOX BUTTONS
-========================================= */
-
 closePhotoLightbox?.addEventListener("click", closeLightbox);
 
 previousPhotoButton?.addEventListener(
@@ -715,10 +600,6 @@ photoLightbox?.addEventListener("click", (event) => {
   }
 });
 
-
-/* =========================================
-   KEYBOARD SHORTCUTS
-========================================= */
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
@@ -756,11 +637,6 @@ document.addEventListener("keydown", (event) => {
     }
   }
 });
-
-
-/* =========================================
-   INITIALIZATION
-========================================= */
 
 window.addEventListener("load", async () => {
   updateActiveNavigation();
